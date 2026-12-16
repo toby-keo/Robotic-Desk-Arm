@@ -1,6 +1,10 @@
 # Robotic Desk Arm
 
-A 5-servo robotic arm that sits on a desk and sorts three balls of different sizes into a tray on its own. Press a button and it picks each ball up off its stand, swings over and drops it in, no camera involved.
+A 5-servo robotic arm that sits on a desk and sorts three balls of different sizes into a tray on its own, with no camera involved.
+
+Three balls (25, 40 and 60 mm) sit on small stands in an arc in front of the arm, with a tray off to one side. When you press the start button, the arm turns to the largest ball, lowers its open claw straight down around it, closes, and lifts. Then it swings over to the tray and lets go. It repeats this for the medium ball and then the small one, and goes back to its home position when it's done. The whole routine takes about half a minute.
+
+The arm doesn't see anything. It knows where each stand is, and for every move it works out the angle each joint needs to put the claw exactly there.
 
 <!-- Add a photo or GIF here once it's built -->
 
