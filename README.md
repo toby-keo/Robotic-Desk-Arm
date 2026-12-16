@@ -97,6 +97,8 @@ Print one of each file in `cad/stl/`. **Print `ARM-00-fit-test-coupon.stl` first
 | `ARM-finger-a.stl`, `ARM-finger-b.stl` | Gear-coupled claw fingers |
 | `ARM-stand-S.stl`, `-M`, `-L` | Ball stands (ball centre 34 mm above the board) |
 
+`ARM-finger-b.stl` was repaired on Dec 16 2026: the original mesh had overlapping layers and duplicate triangles and failed to import cleanly into Onshape. The shape and size are unchanged. `ARM-finger-a.stl` has a milder version of the same flaw; if it gives import errors, it can be repaired the same way.
+
 The DXF files in `cad/dxf/` are the flat outlines of the upper arm, forearm, palm and both fingers, with the joint axle at the origin. In Onshape, use *Insert DXF or DWG* in a Top-plane sketch (millimetres) and extrude to thickness.
 
 ## Wiring
