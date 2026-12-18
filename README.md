@@ -28,3 +28,7 @@ The design and firmware are done. The firmware compiles for the Uno and the moti
 - `cad/stl/`: printable parts
 - `cad/dxf/`: 2D profiles used in Onshape
 - `docs/`: build notes (wiring, printing, calibration) and the design parameters
+
+## Acknowledgments
+
+I used Claude, an AI assistant from Anthropic, to help put this repo together: organizing the files and writing the README and build notes.
