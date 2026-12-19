@@ -1,14 +1,14 @@
 /*
   desk_arm.ino  -  firmware for a 5-servo desk arm on an Elegoo UNO R3
-  The geometry below uses the same numbers as the Onshape model (docs/spec.js).
+  The geometry below uses same numbers as the Onshape model (docs/spec.js).
 
   WHAT IT DOES
     * Moves five hobby servos smoothly (yaw, shoulder, elbow, wrist, claw).
-    * Turns a point in space (distance r, height z, turn angle yaw) into servo angles: this is "inverse kinematics".
+    * Turns a point in space (distance r, height z, turn angle yaw) into servo angles: "inverse kinematics".
     * Picks up three balls of different sizes, one at a time, and drops each into a tray - fully on its own once the start button is pressed.
-    * Has a serial console (115200 baud) for calibrating each servo and jogging the arm; calibration is stored in EEPROM.
+    * Has serial console (115200 baud) for calibrating each servo and jogging the arm; calibration is stored in EEPROM.
 
-  WIRING (all servo grounds must be joined to the Uno GND; servos get power from a separate 6 V supply, NEVER from the Uno 5 V pin)
+  WIRING (all servo grounds must be joined to the Uno GND; servos get power from a separate 6 V supply, NEVER from Uno 5 V pin)
     D3 yaw servo | D5 shoulder | D6 elbow | D9 wrist | D10 claw | D2 start button to GND | D13 on-board LED
 */
 #include <Servo.h>
@@ -18,13 +18,13 @@
 #include <string.h>
 
 // ===================== ARM GEOMETRY (millimetres) - matches the Onshape model =====================
-const float H0 = 71.85f;   // height of the shoulder axle above the board
+const float H0 = 71.85f;   // height of shoulder axle above the board
 const float L1 = 95.0f;   // shoulder axle  -> elbow axle
 const float L2 = 95.0f;   // elbow axle     -> wrist axle
-const float L3 = 92.0f;   // wrist axle     -> centre of a ball held in the claw (claw pointing straight down)
+const float L3 = 92.0f;   // wrist axle     -> centre of a ball held in claw (claw pointing straight down)
 
 // ===================== THE TASK =====================
-const float R_STATION = 150.0f;     // distance from the yaw axle to every ball stand and to the tray
+const float R_STATION = 150.0f;     // distance from yaw axle to every ball stand and to tray
 const float Z_GRASP   = 34.0f;     // height of a ball's centre while it sits on its stand
 const float Z_TRAVEL  = 80.0f;     // height of the open claw while it swings between stands
 const float Z_CARRY   = 70.0f;     // height of a ball while it is carried
@@ -45,20 +45,20 @@ const float V_FAST = 100.0f, V_SLOW = 30.0f;   // tip speed in mm per second
 const float W_YAW = 45.0f;                   // maximum turning speed in degrees per second
 const float T_GRIP = 0.8f;                  // seconds the claw takes to open or close
 
-// ===================== SAFETY LIMITS =====================
+// ================== SAFETY LIMITS ==============
 // Every joint angle below is measured from the "L pose" (upper arm vertical, forearm horizontal, claw pointing down).
 const float LIM_LO[5] = { -90.0f, -55.0f, -10.0f, -30.0f, -6.0f };   // yaw, shoulder, elbow, wrist, claw
 const float LIM_HI[5] = {  90.0f, 0.0f, 75.0f, 35.0f, 42.0f };
-const float R_MIN = 125.0f, R_MAX = 190.0f, Z_MIN = 28.0f, Z_MAX = 92.0f;   // the part of the table the arm was collision-tested in
+const float R_MIN = 125.0f, R_MAX = 190.0f, Z_MIN = 28.0f, Z_MAX = 92.0f;   // part of the table the arm was collision-tested in
 const float GRIP_MAX_NEAR = 30.0f;   // claw may not open wider than this
 
-// ===================== PINS =====================
+// =================== PINS ===============
 const uint8_t PIN_SERVO[5] = { 3, 5, 6, 9, 10 };
 const uint8_t PIN_BTN = 2, PIN_LED = 13;
 enum { J_YAW, J_SH, J_EL, J_WR, J_GR };
 const char* JNAME[5] = { "yaw", "shoulder", "elbow", "wrist", "claw" };
 
-// ===================== CALIBRATION (saved in EEPROM) =====================
+// ================== CALIBRATION (saved in EEPROM) ================
 struct Cal { int16_t centre; float usPerDeg; int8_t dir; };
 struct Store { uint16_t magic; Cal c[5]; };
 const uint16_t MAGIC = 0xA7E1;
@@ -69,13 +69,13 @@ void defaultCal() {
 void saveCal()  { Store s; s.magic = MAGIC; for (uint8_t i = 0; i < 5; i++) s.c[i] = cal[i]; EEPROM.put(0, s); Serial.println(F("saved")); }
 void loadCal()  { Store s; EEPROM.get(0, s); if (s.magic == MAGIC) { for (uint8_t i = 0; i < 5; i++) cal[i] = s.c[i]; Serial.println(F("loaded")); } else Serial.println(F("nothing saved yet - using defaults")); }
 
-// ===================== SERVOS =====================
+// ================= SERVOS ====================
 Servo servo[5];
 bool attached = false;
-float ang[5] = { 0, 0, 0, 0, 0 };    // the angle each joint is currently told to hold (degrees from the L pose)
+float ang[5] = { 0, 0, 0, 0, 0 };    // angle each joint is currently told to hold (degrees from the L pose)
 int usOf(uint8_t j, float deg) {
   float us = cal[j].centre + cal[j].dir * cal[j].usPerDeg * deg;
-  if (us < 600) us = 600; if (us > 2400) us = 2400;       // never ask a servo for a crazy pulse
+  if (us < 600) us = 600; if (us > 2400) us = 2400;       // never ask a servo for crazy pulse
   return (int)(us + 0.5f);
 }
 void writeJoint(uint8_t j, float deg) {
@@ -93,7 +93,7 @@ void detachAll() { for (uint8_t j = 0; j < 5; j++) servo[j].detach(); attached =
 // ===================== KINEMATICS =====================
 const float D2R = 0.017453292f, R2D = 57.295779f;
 // Target: claw centre at distance r, height z, turned yaw degrees, claw pointing straight down.
-// Returns false if the target cannot be reached inside the joint limits.
+// Returns false if the target cannot be reached inside joint limits.
 bool solve(float yaw, float r, float z, float out[4]) {
   float wx = r;                       // wrist axle is straight above the target (claw points down) ...
   float wz = z + L3;                  // ... and L3 higher
