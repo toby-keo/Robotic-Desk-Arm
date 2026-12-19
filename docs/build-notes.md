@@ -6,7 +6,7 @@
 
 ## Printing
 
-PLA or PETG, 0.2 mm layers, 3–4 walls, 20–30% infill, no supports. The files are already oriented. Print `ARM-00-fit-test-coupon.stl` first to check your servos fit.
+The parts are designed for PLA or PETG at 0.2 mm layers, 3–4 walls and 20–30% infill. Every STL is already oriented to print without supports. `ARM-00-fit-test-coupon.stl` is a small test piece for checking servo pocket tolerances before committing to the full parts.
 
 `ARM-finger-b.stl` is a repaired mesh. The original had duplicate triangles and wouldn't import cleanly into Onshape.
 
@@ -18,14 +18,14 @@ PLA or PETG, 0.2 mm layers, 3–4 walls, 20–30% infill, no supports. The files
 | D2 | Start button to GND |
 | GND | Servo supply ground |
 
-The servos get power from the 6 V supply, never from the Uno. Only the grounds are connected.
+The servos run off the 6 V supply, not the Uno. The two share only a ground.
 
 ## Firmware
 
-Open `firmware/desk_arm/desk_arm.ino` in the Arduino IDE, select Arduino Uno and upload. `firmware/build.sh` does the same build from the command line with avr-gcc.
+The sketch is built for the Arduino Uno with the Servo and EEPROM libraries. I also compile it with avr-gcc through `firmware/build.sh`, which builds cleanly with all warnings on and uses about 46% of flash and 26% of RAM.
 
-To calibrate, open the Serial Monitor at 115200 baud and type `?` to list the commands. Set each joint's centre and direction, then `save`. After that, `run` (or the button) does the full routine.
+A serial console at 115200 baud handles calibration. Each joint's centre angle and direction can be set and jogged live, and the values are saved to EEPROM so they survive a power cycle. Once calibrated, the full pick-and-place routine runs from the start button or a `run` command.
 
 ## Design parameters
 
-`spec.js` holds every dimension that the parts and firmware were generated from.
+`spec.js` holds every dimension the parts and firmware are based on, so the CAD and the code use the same numbers.

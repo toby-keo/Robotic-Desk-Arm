@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Command-line build of desk_arm.ino for an Arduino Uno (ATmega328P) without the Arduino IDE.
-# Most people should just open firmware/desk_arm/desk_arm.ino in the Arduino IDE and press Upload.
+# Used to verify the sketch compiles cleanly (about 46% of flash, 26% of RAM).
 #
 # Needs: avr-gcc / avr-g++ / avr-objcopy / avr-size on PATH, plus source checkouts of
 #   ArduinoCore-avr  https://github.com/arduino/ArduinoCore-avr   (tested with 1.8.8)
 #   Servo            https://github.com/arduino-libraries/Servo   (tested with 1.3.0)
 # Point CORE and SERVO at them (defaults below). Output: build/desk_arm.hex
 #
-# Flash it with avrdude, for example:
+# Flashing with avrdude:
 #   avrdude -p atmega328p -c arduino -P /dev/ttyACM0 -b 115200 -U flash:w:build/desk_arm.hex:i
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)

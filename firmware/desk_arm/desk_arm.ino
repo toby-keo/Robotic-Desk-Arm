@@ -1,12 +1,12 @@
 /*
-  desk_arm.ino  -  small 5-servo desk arm for the Elegoo UNO R3
-  Generated from the same numbers as the 3D model (spec.js) - change the numbers in the "YOUR ARM" block if your Onshape model differs.
+  desk_arm.ino  -  firmware for a 5-servo desk arm on an Elegoo UNO R3
+  The geometry below uses the same numbers as the Onshape model (docs/spec.js).
 
   WHAT IT DOES
     * Moves five hobby servos smoothly (yaw, shoulder, elbow, wrist, claw).
     * Turns a point in space (distance r, height z, turn angle yaw) into servo angles: this is "inverse kinematics".
-    * Picks up three balls of different sizes, one at a time, and drops each into a tray - all by itself, when you press the button.
-    * Has a text console on the Serial Monitor (115200 baud) for calibrating each servo. Type ?  and press Enter to see the commands.
+    * Picks up three balls of different sizes, one at a time, and drops each into a tray - fully on its own once the start button is pressed.
+    * Has a serial console (115200 baud) for calibrating each servo and jogging the arm; calibration is stored in EEPROM.
 
   WIRING (all servo grounds must be joined to the Uno GND; servos get power from a separate 6 V supply, NEVER from the Uno 5 V pin)
     D3 yaw servo | D5 shoulder | D6 elbow | D9 wrist | D10 claw | D2 start button to GND | D13 on-board LED
@@ -17,7 +17,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-// ===================== YOUR ARM (millimetres) - these must match your Onshape model =====================
+// ===================== ARM GEOMETRY (millimetres) - matches the Onshape model =====================
 const float H0 = 71.85f;   // height of the shoulder axle above the board
 const float L1 = 95.0f;   // shoulder axle  -> elbow axle
 const float L2 = 95.0f;   // elbow axle     -> wrist axle
