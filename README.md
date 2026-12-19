@@ -36,4 +36,4 @@ The design and firmware are done. The firmware compiles for the Uno and the moti
 
 ## Acknowledgments
 
-I used Claude, an AI assistant from Anthropic, to help put this repo together: organizing the files and writing the README and build notes.
+I used Claude, an AI assistant from Anthropic, to help put this repo together: organizing the files and assisting in the README and build notes.
