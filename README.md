@@ -10,6 +10,8 @@ The arm doesn't see anything. It knows where each stand is, and for every move i
 
 *The full assembly in Onshape, moving the base, shoulder, elbow and claw.*
 
+You can open the full CAD model in Onshape here: [Desk arm in Onshape](https://cad.onshape.com/documents/b7b3cbb86b70cef9560da04e/w/7d5579d7b5a6791226fe4556/e/252a9ca4cf5061b7ef86441e). It has every part and the assembly, and you can rotate it and move the joints in your browser.
+
 ## How it works
 
 **Mechanical.** The 3D-printed parts are modeled in Onshape: a rotating base, two arm links, a wrist and a gear-coupled claw. The shoulder, elbow and wrist all pivot in the same vertical plane, and the base turns that plane to face each ball. The two claw fingers have meshing gear teeth, so a single servo opens and closes both of them together. That lets the same claw grip a 25, 40 or 60 mm ball.
