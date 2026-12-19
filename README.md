@@ -6,7 +6,9 @@ Three balls (25, 40 and 60 mm) sit on small stands in an arc in front of the arm
 
 The arm doesn't see anything. It knows where each stand is, and for every move it works out the angle each joint needs to put the claw exactly there.
 
-<!-- Add a photo or GIF here once it's built -->
+![Desk arm CAD model moving each joint](media/desk-arm-all-joints.gif)
+
+*The full assembly in Onshape, moving the base, shoulder, elbow and claw.*
 
 ## How it works
 
@@ -27,6 +29,7 @@ The design and firmware are done. The firmware compiles for the Uno and the moti
 - `firmware/`: Arduino sketch
 - `cad/stl/`: printable parts
 - `cad/dxf/`: 2D profiles used in Onshape
+- `media/`: animations of the CAD model
 - `docs/`: build notes (wiring, printing, calibration) and the design parameters
 
 ## Acknowledgments
