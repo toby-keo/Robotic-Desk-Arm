@@ -1,8 +1,8 @@
 # Robotic Desk Arm
 
-A 5-servo robotic arm I designed from scratch that sorts three balls of different sizes into a tray on its own. It has no camera. It works entirely from inverse kinematics, which is the math that turns a target point into joint angles.
+A 5-servo robotic arm that sorts three balls of different sizes into a tray on its own. It has no camera. It works entirely from inverse kinematics, which is the math that turns a target point into joint angles.
 
-I designed every part myself in Onshape: a rotating base and turret, two arm links, a wrist, and a claw whose two fingers are linked by meshing gear teeth, so a single servo drives both of them. All of the dimensions come from one parameter file, so the CAD and the firmware always use the same numbers. I also wrote the Arduino firmware that plans each move, calculates the joint angles, and moves the claw in smooth straight lines inside a collision-checked safe zone. The electronics run the servos off their own 6 V supply, since together they can draw several amps, far more than the Uno can provide.
+I modeled every part and the full assembly in Onshape: a rotating base and turret, two arm links, a wrist, and a claw whose two fingers are linked by meshing gear teeth, so a single servo drives both of them. All of the dimensions come from one parameter file, so the CAD and the firmware always use the same numbers. The Arduino firmware, which I wrote with help from Claude, plans each move, calculates the joint angles and moves the claw in smooth straight lines inside a collision-checked safe zone. The electronics run the servos off their own 6 V supply, since together they can draw several amps, far more than the Uno can provide.
 
 Press the start button, and the arm picks up the large, medium and small balls one at a time and drops each one in the tray. Then it returns home. The whole routine takes about half a minute.
 
@@ -36,4 +36,4 @@ The design and firmware are done. The firmware compiles for the Uno and the moti
 
 ## Acknowledgments
 
-I used Claude, an AI assistant from Anthropic, to help put this repo together: organizing the files and assisting in the README and build notes.
+I used Claude, an AI assistant from Anthropic, to help put this repo together: writing the Arduino firmware, organizing the files and assisting in the README and build notes.
