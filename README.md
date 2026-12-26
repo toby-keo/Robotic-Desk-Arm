@@ -11,7 +11,7 @@ Press the start button, and the arm picks up the large, medium, and small balls 
 *The full assembly in Onshape, moving the base, shoulder, elbow, and claw. (Note: this is version 1 with straight fingers, not curved)*
 
 You can open the full CAD model 1 in Onshape here: [Desk arm 1 in Onshape](https://cad.onshape.com/documents/b7b3cbb86b70cef9560da04e/w/7d5579d7b5a6791226fe4556/e/252a9ca4cf5061b7ef86441e). It has every part and the assembly, and you can rotate it and move the joints in your browser.
-[Desk Arm 2](https://cad.onshape.com/documents/a4110d08c08bd37ae9785059/w/2f34f83dcd66c65c43b471c6/e/d4aa333c2adccf4ec86e2d9c?renderMode=0&uiState=6b2f093dce1aa996fc6e015b) 
+You can open the current trial fingers in Onshape here:[Desk Arm 2 in Onshape](https://cad.onshape.com/documents/a4110d08c08bd37ae9785059/w/2f34f83dcd66c65c43b471c6/e/d4aa333c2adccf4ec86e2d9c?renderMode=0&uiState=6b2f093dce1aa996fc6e015b) 
 
 ## Components
 
