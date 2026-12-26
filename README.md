@@ -26,6 +26,38 @@ About 38 cm tall fully extended, with a reach of roughly 17 cm. Total parts cost
 
 Designed on Onshape. 3-d printed through an online company. When the assembly began, a major problem was that the parts did not fit with the base servo horns the servos came with, so I re-CADed the servo-horn fittings to match the screw holes (25t, 20cm -> 25t, 25cm for MG996R and 20t, 15cm -> 20t, 20cm for MG90S). Tested and was able to move all the joints successfully after new servo horns were printed. Realized the claw couldn't pick up much with straight fingers, so I redesigned the fingers to curve into each other with serrated teeth; currently testing that design in action. 
 
+## Materials
+
+**Electronics**
+- Arduino Uno R3 (or Elegoo Uno) and USB cable
+- 3 × MG996R servos (base, shoulder, elbow)
+- 2 × MG90S servos (wrist, claw)
+- 6 V 5 A power supply
+- Barrel jack to screw terminal adapter
+- 4 × 5-hole lever connectors
+- 1000 µF capacitor
+- On/off switch (5 A or more)
+- Push button and breadboard
+- Jumper wires
+- 20 AWG red and black wire
+
+**Mechanical**
+- 3D-printed parts: base, turret, bracket, upper arm, forearm, palm, 2 fingers, 3 ball stands
+- 3 × 25T aluminum servo discs, 25 mm (big servos)
+- M2, M3, and M4 screws, nuts, and washers
+- M3 lock nut (claw pivot)
+- 4 × #6 wood screws (base to board)
+- Wood board, about 18 × 12 in
+- Rubber strip for the claw grips
+- Cable ties
+
+**Pick-and-place task**
+- 3 balls: about 25, 40, and 60 mm
+- Shallow tray, about 130 × 130 mm
+
+**Tools**
+- Screwdrivers, wire strippers, calipers, drill with a 2 mm bit
+
 ## Repo
 
 - `firmware/`: Arduino sketch
