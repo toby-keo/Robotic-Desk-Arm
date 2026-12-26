@@ -14,6 +14,10 @@ You can open the full CAD model 1 in Onshape here: [Desk arm 1 in Onshape](https
 
 You can open the current trial fingers in Onshape here: [Desk Arm 2 in Onshape](https://cad.onshape.com/documents/a4110d08c08bd37ae9785059/w/2f34f83dcd66c65c43b471c6/e/d4aa333c2adccf4ec86e2d9c?renderMode=0&uiState=6b2f093dce1aa996fc6e015b) 
 
+![Desk arm version 1 assembled](media/desk-arm-v1-assembled.jpg)
+
+*Version 1 assembled, with the original straight fingers. Wiring in progress.*
+
 ## Components
 
 **Mechanical** - The 3D-printed parts are modeled in Onshape: a rotating base, two arm links, a wrist, and a gear-coupled claw. The shoulder, elbow, and wrist all pivot in the same vertical plane, and the base turns that plane to face each ball. The two claw fingers have meshing gear teeth, so a single servo opens and closes both of them together. I chose MG996R for the bottom 3 joints (yaw, shoulder, elbow) as they can produce about 11 kg-cm of stall torque with a 6v supply. The shoulder needs it most, since it holds up the rest of the arm when it's extended. The wrist and claw carry much less, so they use smaller MG90S servos; they are also lighter than the MG996R (~42 grams less), which leaves more possible payload capacity and less overall stress on shoulder, elbow, and yaw. 
